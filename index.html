@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1a1f" />
+    <!-- White-labeling: this description and the <title> below are the two
+         manual edits for a rebrand (see HANDOFF.md). They're plain static
+         strings on purpose — not build-time env substitution — so the page
+         never ships a broken title if a build runs without .env present. -->
+    <meta
+      name="description"
+      content="Property Atlas — browse, rent, buy, or list homes across the USA and Alaska. Free to sign up, free to list."
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <title>Property Atlas — Homes for Sale & Rent in the USA & Alaska</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

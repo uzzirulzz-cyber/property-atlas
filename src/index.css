@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Property Atlas palette — "Glacier Night" (ink), "Denali" (navy), "Aurora" (gold var), "Birch" (cream var) */
+  --ink: #0e1a1f;
+  --navy: #13303b;
+  --navy-2: #1a3c49;
+  --navy-3: #214b5a;
+  --gold: #3fae9a;
+  --gold-bright: #5fd4bc;
+  --cream: #e8b679;
+  --paper: #f4f6f5;
+  --line: rgba(63, 174, 154, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[var(--ink)] text-white antialiased;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .font-display {
+    font-family: 'Fraunces', serif;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+@layer utilities {
+  .text-gold { color: var(--gold); }
+  .text-gold-bright { color: var(--gold-bright); }
+  .text-cream { color: var(--cream); }
+  .bg-navy { background-color: var(--navy); }
+  .bg-navy-2 { background-color: var(--navy-2); }
+  .bg-ink { background-color: var(--ink); }
+  .border-line { border-color: var(--line); }
+  .tracking-luxe { letter-spacing: 0.28em; }
+  .tracking-label { letter-spacing: 0.18em; }
+
+  .kenburns {
+    animation: kenburns 22s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.12) translate(-1.5%, -2%); }
+  }
+
+  .animate-rotate-slow {
+    animation: rotate360 14s linear infinite;
+  }
+  @keyframes rotate360 {
+    to { transform: rotate(360deg); }
+  }
+
+  .ticker-track {
+    animation: ticker 46s linear infinite;
+  }
+  .ticker-track:hover {
+    animation-play-state: paused;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .pulse-dot {
+    animation: pulsedot 1.5s ease-in-out infinite;
+  }
+  @keyframes pulsedot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.7); }
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+}
+
+/* thin luxury scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-bright); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .animate-rotate-slow, .ticker-track, .pulse-dot { animation: none; }
+}

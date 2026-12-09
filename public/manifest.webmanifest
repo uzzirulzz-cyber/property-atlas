@@ -1,0 +1,13 @@
+{
+  "name": "Property Atlas — Homes for Sale & Rent",
+  "short_name": "Property Atlas",
+  "description": "Browse, rent, buy, or list homes across the USA and Alaska.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e1a1f",
+  "theme_color": "#0e1a1f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
